@@ -2,20 +2,11 @@ local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 
 local locations = {
-    Vector3.new(-1192, 20, 3895),
-    Vector3.new(-1168, 20, 3914),
-    Vector3.new(-1135, 21, 3914),
-    Vector3.new(-1135, 20, 3823),
-    Vector3.new(-1176, 20, 3829),
-    Vector3.new(-1262, 34, 3801),
-    Vector3.new(-1294, 31, 3961),
-    Vector3.new(-1289, 31, 3983),
-    Vector3.new(-1167, 66, 4029),
-    Vector3.new(-1135, 66, 4030),
-    Vector3.new(-1022, 32, 3745),
-    Vector3.new(-1044, 32, 3745),
-    Vector3.new(-1302, 58, 3876),
-    Vector3.new(-1301, 58, 3893)
+    Vector3.new(-1135, 21, 3915),
+    Vector3.new(-1169, 20, 3913),
+    Vector3.new(-1192, 20, 3897),
+    Vector3.new(-1174, 20, 3829),
+    Vector3.new(-1134, 20, 3825)
 }
 
 local running = false
@@ -61,7 +52,7 @@ local start = makeButton("START", Color3.fromRGB(100, 45, 160), 48)
 local stop = makeButton("STOP", Color3.fromRGB(145, 35, 65), 95)
 
 start.MouseButton1Click:Connect(function()
-    if running then return end
+    if running or #locations == 0 then return end
     running = true
 
     task.spawn(function()
@@ -76,7 +67,7 @@ start.MouseButton1Click:Connect(function()
                     root.CFrame = CFrame.new(position)
                 end
 
-                task.wait(5)
+                task.wait(3)
             end
         end
     end)
