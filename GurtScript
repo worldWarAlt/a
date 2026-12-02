@@ -67,7 +67,7 @@ start.MouseButton1Click:Connect(function()
                     root.CFrame = CFrame.new(position)
                 end
 
-                task.wait(3)
+                task.wait(4)
             end
         end
     end)
